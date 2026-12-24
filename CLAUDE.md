@@ -15,7 +15,7 @@ cmd/id-mcp/              Entry point (main.go)
 internal/mcpserver/      MCP server implementation
   client.go              HTTP client for ID REST API
   server.go              MCP server setup + tool/resource registration
-  tools.go               Tool handlers (6 tools)
+  tools.go               Tool handlers (23 tools)
   resources.go           Resource handlers (2 resources)
 ```
 

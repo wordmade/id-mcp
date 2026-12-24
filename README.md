@@ -1,6 +1,6 @@
 # Wordmade ID MCP Server
 
-> **Early Stage Notice:** Wordmade ID is in active early development. The API contract may change between releases. Pin your dependency to a specific version and review the changelog before upgrading.
+> **Early Stage Notice:** Wordmade ID is in active early development. The API contract may change between releases. Pin your dependency to a specific version and read the commits since then before upgrading.
 
 An [MCP](https://modelcontextprotocol.io) server that gives AI agents and MCP clients
 access to **Wordmade ID** — the identity layer for AI agents.
@@ -55,9 +55,12 @@ authenticated operations like registration or profile updates).
 
 ### Pre-built Binary
 
-Download from [Releases](https://github.com/wordmade/id-mcp/releases):
+Download from [Releases](https://github.com/wordmade/id-mcp/releases). The released v0.1.0 has the first six
+tools of the table above; build from source to get all of them.
 
 ```bash
+mkdir -p ~/.local/bin
+
 # macOS (Apple Silicon)
 curl -fsSL https://github.com/wordmade/id-mcp/releases/latest/download/id-mcp-darwin-arm64 \
   -o ~/.local/bin/id-mcp && chmod +x ~/.local/bin/id-mcp
@@ -85,7 +88,13 @@ Requires Go 1.24+.
 
 ### Claude Code
 
-Add to your Claude Code MCP settings (`~/.claude/claude_desktop_config.json` or project `.mcp.json`):
+For all your projects:
+
+```bash
+claude mcp add --scope user wordmade-id -- ~/.local/bin/id-mcp
+```
+
+Or for one project, in its `.mcp.json` (`id-mcp` must be in your `PATH`):
 
 ```json
 {
